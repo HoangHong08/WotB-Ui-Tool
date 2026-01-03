@@ -1,0 +1,7 @@
+node_modules/
+build/bin/
+*.exe
+*.dll
+*.dvpl
+*.dylib
+.DS_Store

@@ -1,0 +1,86 @@
+=== RUN   TestEncryptDecryptRoundtrip
+=== RUN   TestEncryptDecryptRoundtrip/simple_text
+=== RUN   TestEncryptDecryptRoundtrip/empty_string
+=== RUN   TestEncryptDecryptRoundtrip/large_compressible_data
+=== RUN   TestEncryptDecryptRoundtrip/random_data
+=== RUN   TestEncryptDecryptRoundtrip/yaml_sample
+--- PASS: TestEncryptDecryptRoundtrip (0.00s)
+    --- PASS: TestEncryptDecryptRoundtrip/simple_text (0.00s)
+    --- PASS: TestEncryptDecryptRoundtrip/empty_string (0.00s)
+    --- PASS: TestEncryptDecryptRoundtrip/large_compressible_data (0.00s)
+    --- PASS: TestEncryptDecryptRoundtrip/random_data (0.00s)
+    --- PASS: TestEncryptDecryptRoundtrip/yaml_sample (0.00s)
+=== RUN   TestEncryptDVPLErrors
+=== RUN   TestEncryptDVPLErrors/nil_input
+--- PASS: TestEncryptDVPLErrors (0.00s)
+    --- PASS: TestEncryptDVPLErrors/nil_input (0.00s)
+=== RUN   TestDecryptDVPLErrors
+=== RUN   TestDecryptDVPLErrors/nil_input
+=== RUN   TestDecryptDVPLErrors/too_small
+=== RUN   TestDecryptDVPLErrors/invalid_magic
+--- PASS: TestDecryptDVPLErrors (0.00s)
+    --- PASS: TestDecryptDVPLErrors/nil_input (0.00s)
+    --- PASS: TestDecryptDVPLErrors/too_small (0.00s)
+    --- PASS: TestDecryptDVPLErrors/invalid_magic (0.00s)
+=== RUN   TestCompressionLogic
+--- PASS: TestCompressionLogic (0.00s)
+=== RUN   TestIsDVPL
+=== RUN   TestIsDVPL/valid_DVPL
+=== RUN   TestIsDVPL/invalid_magic
+=== RUN   TestIsDVPL/too_small
+=== RUN   TestIsDVPL/empty
+--- PASS: TestIsDVPL (0.00s)
+    --- PASS: TestIsDVPL/valid_DVPL (0.00s)
+    --- PASS: TestIsDVPL/invalid_magic (0.00s)
+    --- PASS: TestIsDVPL/too_small (0.00s)
+    --- PASS: TestIsDVPL/empty (0.00s)
+PASS
+ok  	wot-blitz-mod-studio/backend/dvpl	(cached)
+=== RUN   TestB4_RealYAMLParsing
+    gfx_real_test.go:19: ✅ B4 PASSED: Real YAML file successfully read
+    gfx_real_test.go:20:    - File size: 14538 bytes
+--- PASS: TestB4_RealYAMLParsing (0.00s)
+=== RUN   TestB5_RealExtrMarkerDetection
+    gfx_real_test.go:32: ✅ B5: EXTR detection working (no EXTR markers in standard files)
+--- PASS: TestB5_RealExtrMarkerDetection (0.00s)
+=== RUN   TestB3_RealVFSResolution
+    gfx_real_test.go:42: ✅ B3 PASSED: VFS path resolved correctly
+    gfx_real_test.go:43:    - Found Gfx/UI directory
+    gfx_real_test.go:47:    - Available UI components: 7 directories
+--- PASS: TestB3_RealVFSResolution (0.00s)
+=== RUN   TestB1_RealDVPLStructure
+    gfx_real_test.go:59: ⚠️  B1: DVPL file not accessible (path may differ)
+--- PASS: TestB1_RealDVPLStructure (0.00s)
+PASS
+ok  	wot-blitz-mod-studio/backend/gfx	0.003s
+=== RUN   TestU3_RealYAMLValidation
+    validator_real_test.go:24: ✅ U3 PASSED: Real YAML file successfully validated
+    validator_real_test.go:25:    - File size: 14538 bytes
+    validator_real_test.go:26:    - Map entries: 372
+    validator_real_test.go:27:    - List items: 57
+--- PASS: TestU3_RealYAMLValidation (0.00s)
+=== RUN   TestS1_RealAssetIntegrity
+    validator_real_test.go:36: ✅ S1 PASSED: Asset integrity check passed
+    validator_real_test.go:37:    - Directory verified: Data/Gfx/UI
+--- PASS: TestS1_RealAssetIntegrity (0.00s)
+=== RUN   TestS3_RealSaveSafety
+    validator_real_test.go:45: ✅ S3 PASSED: Real project structure validated
+--- PASS: TestS3_RealSaveSafety (0.00s)
+=== RUN   TestB4_RealWebPMetadata
+--- PASS: TestB4_RealWebPMetadata (0.00s)
+PASS
+ok  	wot-blitz-mod-studio/backend/vfs	0.003s
+=== RUN   TestColorUnmarshal
+--- PASS: TestColorUnmarshal (0.00s)
+=== RUN   TestParseSimpleYAML
+--- PASS: TestParseSimpleYAML (0.00s)
+=== RUN   TestParseNestedControls
+--- PASS: TestParseNestedControls (0.00s)
+=== RUN   TestGenerateYAML
+--- PASS: TestGenerateYAML (0.00s)
+=== RUN   TestFindControlByName
+--- PASS: TestFindControlByName (0.00s)
+=== RUN   TestExtractAssets
+--- PASS: TestExtractAssets (0.00s)
+PASS
+ok  	wot-blitz-mod-studio/backend/yaml	0.003s

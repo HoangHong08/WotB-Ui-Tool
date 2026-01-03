@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "monaco-editor-webpack-plugin": "^7.1.1",
+    "vite-plugin-monaco-editor": "^1.1.0"
+  }
+}

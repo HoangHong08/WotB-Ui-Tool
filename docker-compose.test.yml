@@ -1,0 +1,122 @@
+version: '3.9'
+
+services:
+  # =========================================================================
+  # Service: Builder - Go application compilation
+  # =========================================================================
+  builder:
+    image: golang:1.21-bookworm
+    container_name: wotb-builder
+    working_dir: /build
+    volumes:
+      - .:/build
+    environment:
+      - CGO_ENABLED=1
+      - GOOS=linux
+      - GOARCH=arm64
+    entrypoint: |
+      sh -c '
+        apt-get update && apt-get install -y \
+          build-essential pkg-config \
+          libgtk-3-dev libwebkit2gtk-4.0-dev \
+          libssl-dev nodejs npm curl git &&
+        go install github.com/wailsapp/wails/v2/cmd/wails@latest &&
+        wails build -platform linux/arm64 -o wotb-mod-studio -ldflags="-s -w" &&
+        echo "✅ Build completed"
+      '
+
+  # =========================================================================
+  # Service: Runtime Test - Minimal Debian runtime + tests
+  # =========================================================================
+  runtime-test:
+    image: debian:bookworm-slim
+    container_name: wotb-runtime-test
+    depends_on:
+      - builder
+    working_dir: /app
+    volumes:
+      - ./wotb-mod-studio:/app/wotb-mod-studio:ro
+      - ./docker-test-runner.sh:/test/runner.sh:ro
+      - ./internal_docs/sources/RXD-MODPACK-PROJ-4.1.0:/modpack:ro
+      - ./.docker-test-results:/test/results
+    environment:
+      - DEBIAN_FRONTEND=noninteractive
+    entrypoint: |
+      sh -c '
+        apt-get update && apt-get install -y \
+          libgtk-3-0 libwebkit2gtk-4.0-37 \
+          ca-certificates libssl3 \
+          strace procps util-linux jq python3 &&
+        chmod +x /app/wotb-mod-studio &&
+        chmod +x /test/runner.sh &&
+        /test/runner.sh
+      '
+
+  # =========================================================================
+  # Service: Integration Test - Full stack test
+  # =========================================================================
+  integration-test:
+    image: wotb-studio:latest
+    container_name: wotb-integration-test
+    depends_on:
+      - runtime-test
+    working_dir: /app
+    volumes:
+      - ./internal_docs/sources/RXD-MODPACK-PROJ-4.1.0:/modpack:ro
+    environment:
+      - MODPACK_PATH=/modpack
+    healthcheck:
+      test: ["CMD", "./wotb-mod-studio", "--version"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    command: |
+      sh -c '
+        echo "🧪 Running integration tests..."
+        ./wotb-mod-studio --version &&
+        echo "✅ Integration tests passed"
+      '
+
+  # =========================================================================
+  # Service: Dependency Audit - Scan and report dependencies
+  # =========================================================================
+  dep-audit:
+    image: debian:bookworm-slim
+    container_name: wotb-dep-audit
+    depends_on:
+      - runtime-test
+    volumes:
+      - ./.docker-test-results:/results
+    entrypoint: |
+      sh -c '
+        apt-get update && apt-get install -y \
+          libgtk-3-0 libwebkit2gtk-4.0-37 \
+          ca-certificates libssl3 \
+          ldd curl jq &&
+        mkdir -p /results &&
+        echo "📊 Dependency Audit Report" > /results/DEPENDENCY_AUDIT.txt &&
+        echo "Generated: $(date)" >> /results/DEPENDENCY_AUDIT.txt &&
+        echo "" >> /results/DEPENDENCY_AUDIT.txt &&
+        dpkg -l | grep -E "libgtk|libwebkit|openssl|ca-cert" >> /results/DEPENDENCY_AUDIT.txt &&
+        ldconfig -p | grep -E "libgtk|libwebkit" > /results/ldconfig-output.txt &&
+        echo "✅ Dependency audit completed" &&
+        cat /results/DEPENDENCY_AUDIT.txt
+      '
+
+volumes:
+  build-cache:
+    driver: local
+
+networks:
+  default:
+    name: wotb-test-network
+    driver: bridge
+
+# ============================================================================
+# Usage:
+#   docker-compose -f docker-compose.test.yml up --build
+#   docker-compose -f docker-compose.test.yml up runtime-test
+#   docker-compose -f docker-compose.test.yml logs -f
+#   docker-compose -f docker-compose.test.yml down
+# ============================================================================
