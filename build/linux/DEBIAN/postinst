@@ -1,0 +1,24 @@
+#!/bin/bash
+# Post-installation script for Debian package
+
+set -e
+
+# Update icon cache
+if command -v update-desktop-database &> /dev/null; then
+    update-desktop-database /usr/share/applications || true
+fi
+
+# Update icon caches
+for icondir in /usr/share/icons/*; do
+    if [ -d "$icondir" ]; then
+        if command -v gtk-update-icon-cache &> /dev/null; then
+            gtk-update-icon-cache "$icondir" || true
+        fi
+    fi
+done
+
+# Make binary executable
+chmod +x /usr/bin/wot-blitz-mod-studio 2>/dev/null || true
+
+echo "✅ WoT Blitz UI Tool installed successfully!"
+echo "   Run from Applications menu or: wot-blitz-mod-studio"

@@ -1,0 +1,18 @@
+Package: wot-blitz-mod-studio
+Version: 1.0.0
+Architecture: amd64
+Maintainer: HoangHong08 <hoanghongg28@gmail.com>
+Homepage: https://github.com/HoangHong08/WotB-Ui-Tool
+Depends: libgtk-3-0 (>= 3.24), libwebkit2gtk-4.0-37 (>= 2.36), ca-certificates, libssl3
+Section: graphics
+Priority: optional
+Description: Professional IDE for modding World of Tanks Blitz UI layouts
+ WoT Blitz UI Tool is an advanced IDE designed for editing and modifying
+ World of Tanks Blitz user interface layouts and graphics assets.
+ .
+ Features:
+  - DVPL format support (LZ4 compression)
+  - YAML editing with syntax highlighting
+  - Asset preview with WebP support
+  - Real-time validation
+  - Professional 3-pane interface

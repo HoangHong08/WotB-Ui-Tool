@@ -1,4 +1,0 @@
-# command-line-arguments
-./test_dvpl.go:19:54: syntax error: unexpected { at end of statement
-./test_dvpl.go:27:1: syntax error: unexpected =, expected }
-./test_dvpl.go:29:1: syntax error: non-declaration statement outside function body

@@ -1,0 +1,11 @@
+#!/bin/bash
+# Pre-removal script for Debian package
+
+set -e
+
+# Remove from menu cache
+if command -v update-desktop-database &> /dev/null; then
+    update-desktop-database /usr/share/applications || true
+fi
+
+echo "✅ WoT Blitz UI Tool removed"

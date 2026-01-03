@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=WoT Blitz UI Tool
+Comment=Professional IDE for modding World of Tanks Blitz UI layouts
+Exec=/usr/bin/wot-blitz-mod-studio %F
+Icon=wotb-ui-tool
+Categories=Graphics;Development;IDE;
+Terminal=false
+StartupNotify=true
+MimeType=application/x-dvpl;text/yaml;text/plain;
+Keywords=wot;tanks;blitz;modding;ui;yaml;editor;ide;
+
+# Localization
+Name[vi]=Công cụ UI WoT Blitz
+Comment[vi]=IDE chuyên nghiệp để chỉnh sửa bố cục UI game World of Tanks Blitz

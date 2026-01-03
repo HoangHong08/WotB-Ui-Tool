@@ -9,5 +9,26 @@
   "author": {
     "name": "HoangHong08",
     "email": "hoanghongg28@gmail.com"
+  },
+  "appType": "desktop",
+  "appId": "com.wotblitz.modstudio",
+  "productName": "WoT Blitz UI Tool",
+  "description": "Professional IDE for modding World of Tanks Blitz UI layouts",
+  "version": "1.0.0",
+  "companyName": "WoT Blitz Community",
+  "copyright": "© 2026 WoT Blitz Modding Community",
+  "homepage": "https://github.com/HoangHong08/WotB-Ui-Tool",
+  "linux": {
+    "icon": "build/linux/share/pixmaps/wotb-ui-tool.png",
+    "iconPath": "build/linux/share/pixmaps",
+    "packageType": "deb"
+  },
+  "darwin": {
+    "icon": "build/darwin/icon.icns",
+    "appCategory": "public.app-category.graphics"
+  },
+  "windows": {
+    "icon": "build/windows/icon.ico",
+    "iconPath": "build/windows"
   }
 }
